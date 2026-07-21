@@ -1,0 +1,339 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* 波普艺术配色 */
+  --color-pop-red: #E63946;
+  --color-pop-yellow: #F4A261;
+  --color-pop-blue: #264653;
+  --color-pop-cream: #F8F1E9;
+  --color-pop-mint: #2A9D8F;
+  --color-pop-black: #1D1D1D;
+  --color-pop-white: #FFFFFF;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --font-sans:
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', ui-sans-serif,
+    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
+  --font-serif:
+    'Noto Serif SC', 'Songti SC', 'SimSun', ui-serif, Georgia, Cambria,
+    'Times New Roman', Times, serif;
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+body {
+  @apply font-sans;
+  background-color: #F8F1E9;
+  background-image: radial-gradient(circle, #1D1D1D 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* 波普艺术风格组件 */
+.pop-card {
+  background: #FFFFFF;
+  border: 3px solid #1D1D1D;
+  box-shadow: 6px 6px 0 #1D1D1D;
+  transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.pop-card:hover {
+  transform: translateY(-4px) rotate(1deg);
+  box-shadow: 8px 8px 0 #1D1D1D;
+}
+
+.pop-title {
+  font-family: var(--font-bangers), cursive;
+  letter-spacing: 2px;
+  text-shadow: 3px 3px 0 #1D1D1D;
+}
+
+.pop-marker {
+  font-family: var(--font-marker), cursive;
+}
+
+.pop-mono {
+  font-family: var(--font-courier), monospace;
+}
+
+.pop-handwritten {
+  font-family: var(--font-caveat), cursive;
+}
+
+.pop-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 2px solid #1D1D1D;
+  font-family: var(--font-marker), cursive;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 2px 2px 0 #1D1D1D;
+}
+
+.pop-button {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 3px solid #1D1D1D;
+  background: #E63946;
+  color: #FFFFFF;
+  font-family: var(--font-bangers), cursive;
+  font-size: 18px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 #1D1D1D;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pop-button:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #1D1D1D;
+}
+
+.pop-button:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 #1D1D1D;
+}
+
+/* 爆炸框 */
+.pop-explosion {
+  position: relative;
+  display: inline-block;
+  padding: 16px 24px;
+  background: #F4A261;
+  border: 3px solid #1D1D1D;
+  clip-path: polygon(
+    50% 0%, 61% 15%, 75% 5%, 80% 20%, 95% 25%, 85% 40%, 
+    100% 50%, 85% 60%, 95% 75%, 80% 80%, 75% 95%, 61% 85%, 
+    50% 100%, 39% 85%, 25% 95%, 20% 80%, 5% 75%, 15% 60%, 
+    0% 50%, 15% 40%, 5% 25%, 20% 20%, 25% 5%, 39% 15%
+  );
+}
+
+/* 对话气泡 */
+.pop-bubble {
+  position: relative;
+  background: #FFFFFF;
+  border: 3px solid #1D1D1D;
+  padding: 12px 16px;
+  box-shadow: 3px 3px 0 #1D1D1D;
+}
+
+.pop-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 30px;
+  width: 0;
+  height: 0;
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  border-top: 20px solid #1D1D1D;
+}
+
+.pop-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 33px;
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 16px solid #FFFFFF;
+  z-index: 1;
+}
+
+/* 胶带效果 */
+.pop-tape {
+  position: absolute;
+  width: 80px;
+  height: 24px;
+  background: rgba(244, 162, 97, 0.6);
+  transform: rotate(-5deg);
+  top: -12px;
+  left: 50%;
+  margin-left: -40px;
+  border: 1px solid rgba(29, 29, 29, 0.2);
+}
+
+/* 倒计时数字 */
+.pop-countdown {
+  font-family: var(--font-courier), monospace;
+  font-size: 48px;
+  font-weight: 700;
+  color: #E63946;
+  text-shadow: 2px 2px 0 #1D1D1D;
+  letter-spacing: -2px;
+}
+
+/* 印章效果 */
+.pop-stamp {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 3px solid #E63946;
+  border-radius: 4px;
+  color: #E63946;
+  font-family: var(--font-bangers), cursive;
+  font-size: 20px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transform: rotate(-5deg);
+  opacity: 0.8;
+}
+
+/* 撕裂边缘 */
+.pop-torn {
+  clip-path: polygon(
+    0 0, 100% 0, 100% 95%, 98% 97%, 95% 94%, 92% 98%, 88% 95%, 
+    85% 97%, 80% 94%, 75% 98%, 70% 95%, 65% 97%, 60% 94%, 
+    55% 98%, 50% 95%, 45% 97%, 40% 94%, 35% 98%, 30% 95%, 
+    25% 97%, 20% 94%, 15% 98%, 10% 95%, 5% 97%, 0 95%
+  );
+}
+
+/* 半调网点背景 */
+.pop-dots {
+  background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
+  background-size: 8px 8px;
+  opacity: 0.1;
+}
+
+/* 动画 */
+@keyframes pop-bounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+@keyframes pop-shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-2deg); }
+  75% { transform: rotate(2deg); }
+}
+
+.pop-animate-bounce {
+  animation: pop-bounce 2s ease-in-out infinite;
+}
+
+.pop-animate-shake {
+  animation: pop-shake 0.5s ease-in-out infinite;
+}
