@@ -5,6 +5,8 @@ import {
   conferences,
   fieldConfig,
   getDaysRemaining,
+  getDeadlineDate,
+  isAllDayDeadline,
   getReminderLevel,
   type Conference,
   type ConferenceField,
@@ -17,7 +19,7 @@ function CountdownTimer({ deadline }: { deadline: string }) {
 
   useEffect(() => {
     const calculateTimeLeft = () => {
-      const difference = new Date(deadline).getTime() - new Date().getTime();
+      const difference = getDeadlineDate(deadline).getTime() - new Date().getTime();
       if (difference > 0) {
         setTimeLeft({
           days: Math.floor(difference / (1000 * 60 * 60 * 24)),
@@ -80,7 +82,7 @@ function ConferenceCard({ conference, rotation }: { conference: Conference; rota
   const reminderLevel = getReminderLevel(conference.submissionDeadline);
   const fieldInfo = fieldConfig[conference.field];
   const isExpired = daysLeft < 0;
-  const deadlineDate = new Date(conference.submissionDeadline);
+  const deadlineDate = getDeadlineDate(conference.submissionDeadline);
 
   return (
     <div
@@ -132,7 +134,9 @@ function ConferenceCard({ conference, rotation }: { conference: Conference; rota
               {deadlineDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
             </p>
             <p className="pop-mono text-xs text-pop-blue">
-              {deadlineDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}
+              {isAllDayDeadline(conference.submissionDeadline)
+                ? 'End of day (local time)'
+                : deadlineDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}
             </p>
           </div>
           {!isExpired && <CountdownTimer deadline={conference.submissionDeadline} />}
@@ -212,7 +216,7 @@ export default function Home() {
   // 按截止日期排序
   const sortedConferences = useMemo(() => {
     return [...filteredConferences].sort((a, b) => {
-      return new Date(a.submissionDeadline).getTime() - new Date(b.submissionDeadline).getTime();
+      return getDeadlineDate(a.submissionDeadline).getTime() - getDeadlineDate(b.submissionDeadline).getTime();
     });
   }, [filteredConferences]);
 

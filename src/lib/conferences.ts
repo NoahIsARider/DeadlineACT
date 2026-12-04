@@ -18,26 +18,30 @@ export type ConferenceField = 'HCI' | 'CG' | 'AI' | 'CV' | 'NLP' | 'Other';
 
 export type ReminderLevel = 'urgent' | 'warning' | 'notice' | 'normal';
 
-// 计算提醒级别
-export function getReminderLevel(deadline: string): ReminderLevel {
-  const now = new Date();
-  const deadlineDate = new Date(deadline);
-  const diffTime = deadlineDate.getTime() - now.getTime();
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+const dayMillis = 24 * 60 * 60 * 1000;
+const allDayPattern = /^\d{4}-\d{2}-\d{2}$/;
 
-  if (diffDays < 0) return 'normal'; // 已过
-  if (diffDays <= 3) return 'urgent';
-  if (diffDays <= 7) return 'warning';
-  if (diffDays <= 14) return 'notice';
+export function isAllDayDeadline(deadline: string): boolean {
+  return allDayPattern.test(deadline);
+}
+
+export function getDeadlineDate(deadline: string): Date {
+  // Date-only deadlines expire at the end of that day in the viewer's time zone.
+  return new Date(isAllDayDeadline(deadline) ? `${deadline}T23:59:59.999` : deadline);
+}
+
+export function getReminderLevel(deadline: string, now = Date.now()): ReminderLevel {
+  const diff = getDeadlineDate(deadline).getTime() - now;
+  if (diff <= 0) return 'normal';
+  if (diff <= 3 * dayMillis) return 'urgent';
+  if (diff <= 7 * dayMillis) return 'warning';
+  if (diff <= 14 * dayMillis) return 'notice';
   return 'normal';
 }
 
-// 计算剩余天数
-export function getDaysRemaining(deadline: string): number {
-  const now = new Date();
-  const deadlineDate = new Date(deadline);
-  const diffTime = deadlineDate.getTime() - now.getTime();
-  return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+export function getDaysRemaining(deadline: string, now = Date.now()): number {
+  const diff = getDeadlineDate(deadline).getTime() - now;
+  return diff <= 0 ? Math.min(-1, Math.ceil(diff / dayMillis)) : Math.ceil(diff / dayMillis);
 }
 
 // 领域配置
